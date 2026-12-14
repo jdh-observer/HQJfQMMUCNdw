@@ -527,22 +527,23 @@ No JavaScript code found in output cells.
 ### Check Tags
 - Cell 3: Tags: ['title']
 - Cell 4: Tags: ['contributor']
-- Cell 5: Tags: ['copyright']
+- Cell 5: Tags: ['keywords']
 - Cell 6: Tags: ['abstract']
-- Cell 7: Tags: ['keywords']
-- Cell 17: Tags: ['anchor-sec-heimat']
-  - Invalid tag: anchor-sec-heimat
-- Cell 25: Tags: ['anchor-chap-corpus']
-  - Invalid tag: anchor-chap-corpus
+- Cell 7: Tags: ['copyright']
+- Cell 8: Tags: ['cover']
+- Cell 17: Tags: ['anchor-sec-heimat-*']
+  - Invalid tag: anchor-sec-heimat-*
+- Cell 25: Tags: ['anchor-sec-corpus-*']
+  - Invalid tag: anchor-sec-corpus-*
 - Cell 39: Tags: ['hermeneutics']
 - Cell 40: Tags: ['hermeneutics']
 - Cell 43: Tags: ['hermeneutics']
-- Cell 45: Tags: ['anchor-chap-comp-oral']
-  - Invalid tag: anchor-chap-comp-oral
+- Cell 45: Tags: ['anchor-chap-oral-*']
+  - Invalid tag: anchor-chap-oral-*
 - Cell 61: Tags: ['hermeneutics']
 - Cell 62: Tags: ['hermeneutics']
-- Cell 64: Tags: ['anchor-sec-ohtm-file-structure']
-  - Invalid tag: anchor-sec-ohtm-file-structure
+- Cell 64: Tags: ['anchor-sec-ohtm-file-structure-*']
+  - Invalid tag: anchor-sec-ohtm-file-structure-*
 - Cell 66: Tags: ['hermeneutics']
 - Cell 67: Tags: ['hermeneutics', 'figure-ohtm-strcture-*']
 - Cell 68: Tags: ['hermeneutics']
@@ -550,24 +551,24 @@ No JavaScript code found in output cells.
 - Cell 73: Tags: ['hermeneutics']
 - Cell 74: Tags: ['hermeneutics']
 - Cell 75: Tags: ['hermeneutics', 'figure-ohtm-file-corpus-*']
-- Cell 76: Tags: ['hermeneutics', 'anchor-chap-words-entry']
+- Cell 76: Tags: ['hermeneutics', 'anchor-chap-words-entry', 'table-topic-25-preprocessing-*', 'anchor-chap-words-entry-*']
   - Invalid tag: anchor-chap-words-entry
+  - Invalid tag: anchor-chap-words-entry-*
 - Cell 77: Tags: ['hermeneutics']
 - Cell 78: Tags: ['hermeneutics']
-- Cell 79: Tags: ['figure-ohtm-file-words-*']
+- Cell 79: Tags: ['figure-ohtm-file-words-*', 'hermeneutics']
 - Cell 80: Tags: ['hermeneutics']
 - Cell 81: Tags: ['hermeneutics']
-- Cell 82: Tags: ['figure-ohtm-file-weights-*']
+- Cell 82: Tags: ['figure-ohtm-file-weights-*', 'hermeneutics']
 - Cell 83: Tags: ['hermeneutics']
 - Cell 84: Tags: ['hermeneutics']
 - Cell 86: Tags: ['hermeneutics']
 - Cell 87: Tags: ['hermeneutics']
-- Cell 88: Tags: ['figure-othm-file_settings-*']
-  - Invalid tag: figure-othm-file_settings-*
+- Cell 88: Tags: ['hermeneutics', 'figure-chunk-100-*', 'figure-ohtm-file-settings-*']
 - Cell 89: Tags: ['hermeneutics']
 - Cell 90: Tags: ['hermeneutics']
-- Cell 94: Tags: ['hermeneutics', 'anchor-chap-preprocessing']
-  - Invalid tag: anchor-chap-preprocessing
+- Cell 94: Tags: ['anchor-chap-preprocessing-*']
+  - Invalid tag: anchor-chap-preprocessing-*
 - Cell 95: Tags: ['hermeneutics']
 - Cell 96: Tags: ['hermeneutics']
 - Cell 97: Tags: ['hermeneutics', 'figure-za253-transcript-*']
@@ -576,8 +577,7 @@ No JavaScript code found in output cells.
 - Cell 100: Tags: ['hermeneutics']
 - Cell 101: Tags: ['hermeneutics']
 - Cell 102: Tags: ['hermeneutics']
-- Cell 103: Tags: ['hermeneutics', 'anchor-sec-heimat', 'table-file-formats-*']
-  - Invalid tag: anchor-sec-heimat
+- Cell 103: Tags: ['hermeneutics', 'table-file-formats-*']
 - Cell 107: Tags: ['hermeneutics']
 - Cell 109: Tags: ['hermeneutics']
 - Cell 111: Tags: ['hermeneutics']
@@ -587,13 +587,13 @@ No JavaScript code found in output cells.
 - Cell 118: Tags: ['hermeneutics']
 - Cell 119: Tags: ['hermeneutics']
 - Cell 122: Tags: ['hermeneutics']
-- Cell 123: Tags: ['hermeneutics', 'anchor-sec-herr-frau']
-  - Invalid tag: anchor-sec-herr-frau
+- Cell 123: Tags: ['hermeneutics', 'anchor-sec-herr-frau-*']
+  - Invalid tag: anchor-sec-herr-frau-*
 - Cell 127: Tags: ['hermeneutics']
-- Cell 129: Tags: ['anchor-chap-chunking']
-  - Invalid tag: anchor-chap-chunking
-- Cell 132: Tags: ['hermeneutics', 'anchor-sec-raw-sentence']
-  - Invalid tag: anchor-sec-raw-sentence
+- Cell 129: Tags: ['anchor-chap-chunking-*']
+  - Invalid tag: anchor-chap-chunking-*
+- Cell 132: Tags: ['hermeneutics', 'anchor-sec-raw-sentence-*']
+  - Invalid tag: anchor-sec-raw-sentence-*
 - Cell 133: Tags: ['hermeneutics']
 - Cell 134: Tags: ['hermeneutics', 'figure-raw-sentence-*']
 - Cell 135: Tags: ['hermeneutics']
@@ -608,21 +608,21 @@ No JavaScript code found in output cells.
 - Cell 144: Tags: ['hermeneutics']
 - Cell 145: Tags: ['hermeneutics', 'figure-chunk-100-*']
 - Cell 146: Tags: ['hermeneutics']
-- Cell 151: Tags: ['anchor-chap-preproc-results']
-  - Invalid tag: anchor-chap-preproc-results
+- Cell 151: Tags: ['anchor-chap-preproc-results-*']
+  - Invalid tag: anchor-chap-preproc-results-*
 - Cell 153: Tags: ['hermeneutics']
 - Cell 154: Tags: ['hermeneutics', 'table-topic-25-preprocessing-*']
 - Cell 155: Tags: ['hermeneutics']
-- Cell 156: Tags: ['hermeneutics', 'anchor-sec-topic57']
-  - Invalid tag: anchor-sec-topic57
-- Cell 157: Tags: ['anchor-sec-final-tm']
-  - Invalid tag: anchor-sec-final-tm
+- Cell 156: Tags: ['hermeneutics', 'anchor-sec-topic57-*']
+  - Invalid tag: anchor-sec-topic57-*
+- Cell 157: Tags: ['anchor-sec-final-tm-*']
+  - Invalid tag: anchor-sec-final-tm-*
 - Cell 161: Tags: ['hermeneutics']
 - Cell 162: Tags: ['hermeneutics', 'figure-coherence-*']
 - Cell 163: Tags: ['hermeneutics']
 - Cell 165: Tags: ['table-final-model-parameter-*']
-- Cell 166: Tags: ['anchor-chap-stability']
-  - Invalid tag: anchor-chap-stability
+- Cell 166: Tags: ['anchor-chap-stability-*']
+  - Invalid tag: anchor-chap-stability-*
 - Cell 168: Tags: ['hermeneutics']
 - Cell 169: Tags: ['hermeneutics']
 - Cell 170: Tags: ['hermeneutics']
@@ -652,21 +652,21 @@ No JavaScript code found in output cells.
 - Cell 209: Tags: ['figure-heatmap-corpus-ohtm-*']
 - Cell 210: Tags: ['hermeneutics']
 - Cell 214: Tags: ['hermeneutics']
-- Cell 219: Tags: ['hermeneutics', 'anchor-sec-dahoam']
-  - Invalid tag: anchor-sec-dahoam
+- Cell 219: Tags: ['hermeneutics', 'anchor-sec-dahoam-*']
+  - Invalid tag: anchor-sec-dahoam-*
 - Cell 224: Tags: ['table-chunk-33-interview-wde0460-*']
 - Cell 226: Tags: ['hermeneutics']
 - Cell 227: Tags: ['hermeneutics']
-- Cell 230: Tags: ['quote-wde0459']
-  - Invalid tag: quote-wde0459
+- Cell 230: Tags: ['anchor-quote-wde0459-*']
+  - Invalid tag: anchor-quote-wde0459-*
 - Cell 234: Tags: ['hermeneutics']
 - Cell 235: Tags: ['figure-interview-heatmap-*']
 - Cell 237: Tags: ['hermeneutics']
 - Cell 238: Tags: ['hermeneutics']
-- Cell 244: Tags: ['quote-adg2250']
-  - Invalid tag: quote-adg2250
-- Cell 246: Tags: ['hermeneutics', 'anchor-chap-excursus']
-  - Invalid tag: anchor-chap-excursus
+- Cell 244: Tags: ['anchor-quote-adg2250-*']
+  - Invalid tag: anchor-quote-adg2250-*
+- Cell 246: Tags: ['hermeneutics', 'anchor-chap-excursus-*']
+  - Invalid tag: anchor-chap-excursus-*
 - Cell 247: Tags: ['hermeneutics']
 - Cell 248: Tags: ['hermeneutics', 'table-chunks-topic-weight-topic-44-*']
 - Cell 249: Tags: ['hermeneutics']
@@ -681,29 +681,25 @@ No JavaScript code found in output cells.
 > [!WARNING]
 > The following tags are missing or invalid
 
-#### Missing Tags:
-- cover
-
 #### Invalid Tags:
-- anchor-sec-heimat
-- anchor-chap-corpus
-- anchor-chap-comp-oral
-- anchor-sec-ohtm-file-structure
+- anchor-sec-heimat-*
+- anchor-sec-corpus-*
+- anchor-chap-oral-*
+- anchor-sec-ohtm-file-structure-*
 - anchor-chap-words-entry
-- figure-othm-file_settings-*
-- anchor-chap-preprocessing
-- anchor-sec-heimat
-- anchor-sec-herr-frau
-- anchor-chap-chunking
-- anchor-sec-raw-sentence
-- anchor-chap-preproc-results
-- anchor-sec-topic57
-- anchor-sec-final-tm
-- anchor-chap-stability
-- anchor-sec-dahoam
-- quote-wde0459
-- quote-adg2250
-- anchor-chap-excursus
+- anchor-chap-words-entry-*
+- anchor-chap-preprocessing-*
+- anchor-sec-herr-frau-*
+- anchor-chap-chunking-*
+- anchor-sec-raw-sentence-*
+- anchor-chap-preproc-results-*
+- anchor-sec-topic57-*
+- anchor-sec-final-tm-*
+- anchor-chap-stability-*
+- anchor-sec-dahoam-*
+- anchor-quote-wde0459-*
+- anchor-quote-adg2250-*
+- anchor-chap-excursus-*
 > Make sure to fill this template document [license_to_publish_JDH.dotx](https://github.com/C2DH/journal-of-digital-history-ipynb-preflight-action/blob/master/license_to_publish_JDH.dotx) and send it to jdh.admin@uni.lu
 
 
