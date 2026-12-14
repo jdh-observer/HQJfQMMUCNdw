@@ -39,17 +39,17 @@ import pickle
 Institute for History and Biography (IGB), FernUniversität in Hagen, Germany
 <!-- #endregion -->
 
-<!-- #region deletable=true editable=true slideshow={"slide_type": ""} tags=["copyright"] -->
-[![cc-by](https://licensebuttons.net/l/by/4.0/88x31.png)](https://creativecommons.org/licenses/by/4.0/) 
-©Philipp Bayerschmidt. Published by De Gruyter in cooperation with the University of Luxembourg Centre for Contemporary and Digital History. This is an Open Access article distributed under the terms of the [Creative Commons Attribution License CC-BY](https://creativecommons.org/licenses/by/4.0/)
+<!-- #region deletable=true editable=true slideshow={"slide_type": ""} tags=["keywords"] -->
+oral history, topic modeling, LDA, life history interviews, home-making, data publication
 <!-- #endregion -->
 
 <!-- #region deletable=true editable=true slideshow={"slide_type": ""} tags=["abstract"] -->
 Digital platforms such as Oral-History.Digital have made thousands of life history interviews available for secondary analysis, yet collections of this size can hardly be analyzed manually. This article introduces the Oral History Topic Modeling Pipeline (OHTM-Pipeline), which applies Latent Dirichlet Allocation (LDA) to interview transcripts from different archives and in different file formats. At its core is the OHTM file, a data structure that keeps each sentence linked to its interview, speaker, and timecode, stores raw and cleaned text side by side, and documents all settings, stopwords, and results. The file thus allows research data and results to be made available for reuse. To comply with data protection regulations and the archives' terms of use, it can also be published in a pseudonymized version that omits transcripts and speakers and refers only to interview IDs. Via the timecodes, interview passages can still be traced back to the original recordings, provided that access to the respective archives is granted. Building on existing work on the computational analysis of oral history and testimony interviews, the pipeline extends these approaches to cross-collection, German-language corpora. As a proof of concept, it is applied to 991 German-language interviews from seven archives and 34 collections in order to identify narratives of “Heimat” and “Beheimatung” (home-making). Selected examples illustrate both the potential and the limitations of the method. Since the topic-document distribution does not guarantee that a document actually addresses the theme interpreted from a topic, the method must be understood as part of a qualitative research process, which the author's dissertation develops further in combination with grounded theory.
 <!-- #endregion -->
 
-<!-- #region deletable=true editable=true slideshow={"slide_type": ""} tags=["keywords"] -->
-oral history, topic modeling, LDA, life history interviews, home-making, data publication
+<!-- #region deletable=true editable=true slideshow={"slide_type": ""} tags=["copyright"] -->
+[![cc-by](https://licensebuttons.net/l/by/4.0/88x31.png)](https://creativecommons.org/licenses/by/4.0/) 
+©Philipp Bayerschmidt. Published by De Gruyter in cooperation with the University of Luxembourg Centre for Contemporary and Digital History. This is an Open Access article distributed under the terms of the [Creative Commons Attribution License CC-BY](https://creativecommons.org/licenses/by/4.0/)
 <!-- #endregion -->
 
 ```python deletable=true editable=true slideshow={"slide_type": ""} tags=["cover"]
