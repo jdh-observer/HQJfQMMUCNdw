@@ -556,7 +556,7 @@ For the traceability and reproducibility of the research data and the results of
 However, publication of the entire OHTM file for the present corpus is not possible, as the terms of use of the archives do not permit passing on the transcripts to third parties without separate permission. Therefore, a pseudonymized version was created in which the entries `raw`, `cleaned`, and `speaker` were removed from `corpus`, and the number of topic words was limited to 50 (see the hermeneutic layer in [Words entry](#anchor-chap-words-entry-*)). Nevertheless, all results can still be traced back to the interviews. For this purpose, the pipeline offers the function of creating links to the interviews on Oral-History.Digital instead of the text and, if timecodes are available, directly to the corresponding passage.
 <!-- #endregion -->
 
-<!-- #region deletable=true editable=true slideshow={"slide_type": ""} tags=["hermeneutics", "table-chunks-topic-weight-topic-44-*", "anchor-chap-preprocessing-*"] -->
+<!-- #region deletable=true editable=true slideshow={"slide_type": ""} tags=["anchor-chap-preprocessing-*"] -->
 ### Preparing the Journey: Preprocessing
 <!-- #endregion -->
 
