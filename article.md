@@ -557,7 +557,7 @@ However, publication of the entire OHTM file for the present corpus is not possi
 <!-- #endregion -->
 
 <!-- #region deletable=true editable=true slideshow={"slide_type": ""} tags=["anchor-chap-preprocessing-*"] -->
-### Preparing the Journey: Preprocessing
+## Preparing the Journey: Preprocessing
 <!-- #endregion -->
 
 <!-- #region deletable=true editable=true slideshow={"slide_type": ""} tags=["hermeneutics"] -->
