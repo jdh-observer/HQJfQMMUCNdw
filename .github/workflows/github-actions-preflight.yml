@@ -3,7 +3,7 @@ on: [workflow_dispatch]
 name: GitHub Actions Ipynb for preflight
 jobs:
   preflight:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-22.04
     name: Ipynb for preflight
     steps:
       - name: checkout repo
