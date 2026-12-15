@@ -13,7 +13,7 @@ jupyter:
     name: python3
 ---
 
-```python
+```python jupyter={"source_hidden": true}
 #!pip install -r ohtm_pipeline/requirements.txt
 #!pip install -r requirements.txt
 !pip install -e ohtm_pipeline
@@ -21,7 +21,7 @@ import plotly.io as pio
 pio.renderers.default = "notebook_connected"
 ```
 
-```python editable=true slideshow={"slide_type": ""}
+```python editable=true jupyter={"source_hidden": true} slideshow={"slide_type": ""}
 from ohtm_pipeline.ohtm_pipeline.basic_functions.save_load import load_json_function
 import matplotlib.pyplot as plt
 import plotly.express as px
@@ -52,7 +52,7 @@ Digital platforms such as Oral-History.Digital have made thousands of life histo
 ©Philipp Bayerschmidt. Published by De Gruyter in cooperation with the University of Luxembourg Centre for Contemporary and Digital History. This is an Open Access article distributed under the terms of the [Creative Commons Attribution License CC-BY](https://creativecommons.org/licenses/by/4.0/)
 <!-- #endregion -->
 
-```python deletable=true editable=true slideshow={"slide_type": ""} tags=["cover"]
+```python deletable=true editable=true jupyter={"source_hidden": true} slideshow={"slide_type": ""} tags=["cover"]
 from IPython.display import Image, display
 
 metadata = {
@@ -284,7 +284,7 @@ The OHTM-Pipeline can be obtained via a GitHub repository (<cite id="0kl8m"><a h
 The pipeline operates via a central Python script, `main.py`, in which all relevant options are set, and the respective functions can be switched on or off using `True` or `False`. The functions of the pipeline can be divided into three sections: preprocessing, which controls the import of files into the pipeline and the preparation of the texts for topic modeling; modeling, which includes all functions and parameters relating to the calculation of topic models; and postprocessing, which enables the results to be displayed and analyzed. As soon as all the desired functions and parameters have been set, `main.py` is executed and the pipeline performs all steps automatically.
 <!-- #endregion -->
 
-```python deletable=true editable=true slideshow={"slide_type": ""} tags=["hermeneutics"]
+```python deletable=true editable=true jupyter={"source_hidden": true} slideshow={"slide_type": ""} tags=["hermeneutics"]
 from ohtm_pipeline.ohtm_pipeline.pipeline_function.pipeline import ohtm_pipeline_function
 import os
 
@@ -353,7 +353,7 @@ The data structure combines interview transcripts, information, and references i
 The data frame is structured as a nested dictionary to create different levels of depth for storing the information. With the dictionary keys, all the necessary information can be retrieved and combined. On the top level, the OHTM file contains six entries. First, `corpus`, which contains all the imported transcripts. Two entries contain the results of topic modeling: the distribution of the topics for every chunk in `weight` and the word lists of the calculated topics in `words`. The entry `stopwords` contains the list of words that were removed during preprocessing, and `settings` stores all metadata, parameters, and variables. Finally, the entry `topic_labels` stores individual labels for the topics as well as the grouping of topics into clusters. 
 <!-- #endregion -->
 
-```python deletable=true editable=true jdh={"module": "object", "object": {"source": ["Schematic structure of the OHTM file's data structure"]}} slideshow={"slide_type": ""} tags=["hermeneutics", "figure-ohtm-strcture-*"]
+```python deletable=true editable=true jdh={"module": "object", "object": {"source": ["Schematic structure of the OHTM file's data structure"]}} jupyter={"source_hidden": true} slideshow={"slide_type": ""} tags=["hermeneutics", "figure-ohtm-strcture-*"]
 from IPython.display import Image, display
 metadata = {"jdh": {"module": "object", "object": {"type": "image",
             "source": ["Data structure of the OHTM file"]}}}
@@ -364,7 +364,7 @@ display(Image("./media/ohtm_file_data_structure_slim.png", width=800), metadata=
 Since the keys in all entries are built from the archive name and the `interview_id`, the entries share the same structure, which makes it possible to relate the results across entries.
 <!-- #endregion -->
 
-```python deletable=true editable=true slideshow={"slide_type": ""}
+```python deletable=true editable=true jupyter={"source_hidden": true} slideshow={"slide_type": ""}
 from ohtm_pipeline.ohtm_pipeline.basic_functions.save_load import load_json_function
 output_folder: str = (r"./media")
 load_file_name = "jdh_ohtm_pipeline_final_version"
@@ -417,7 +417,7 @@ The information stored for each sentence includes its `raw` form, as found in th
 On the level above, each sentence is assigned a numerical identifier that determines its position within the original transcript. On this basis, the original text can be reconstructed in either its raw or its processed form. This level also records whether the interview was included in the training of the topic model or inferred by a pretrained model. If the interview was anonymized for the OHTM file, this information is stored here as well; this level can also hold additional metadata added at a later stage. The archive from which the interview originates forms the level above.
 <!-- #endregion -->
 
-```python deletable=true editable=true slideshow={"slide_type": ""} tags=["hermeneutics", "figure-ohtm-file-corpus-*"]
+```python deletable=true editable=true jupyter={"source_hidden": true} slideshow={"slide_type": ""} tags=["hermeneutics", "figure-ohtm-file-corpus-*"]
 from IPython.display import Image, display
 metadata = {
     "jdh": {
@@ -433,7 +433,7 @@ metadata = {
 display(Image("./media/ohtm_file_corpus.png", width=600), metadata=metadata)
 ```
 
-<!-- #region deletable=true editable=true slideshow={"slide_type": ""} tags=["hermeneutics", "anchor-chap-words-entry", "table-topic-25-preprocessing-*", "anchor-chap-words-entry-*"] -->
+<!-- #region deletable=true editable=true slideshow={"slide_type": ""} tags=["hermeneutics", "anchor-chap-words-entry-*"] -->
 #### Words entry
 <!-- #endregion -->
 
@@ -446,7 +446,7 @@ The topic word distribution of the individual topics is saved under `words`. In 
 For this publication, however, the published file contains only the first 50 words of each topic. The topic words may include rare place or street names which, in combination with the interview IDs, could allow conclusions to be drawn about individual persons. The interviews are pseudonymized: the IDs refer to interviews on Oral-History.Digital, which can only be accessed after registration and approval by the respective archives. To avoid re-identification without an extensive manual review of all 1,000 words per topic, only the first 50 words per topic were published, and these were checked manually for identifying information. In addition, the German topic words were manually linked to their English translations to make them accessible to an international readership, which would not have been feasible for all 1,000 words per topic. This reduction applies only to the published file; the analysis itself was carried out on the complete data.
 <!-- #endregion -->
 
-```python deletable=true editable=true slideshow={"slide_type": ""} tags=["figure-ohtm-file-words-*", "hermeneutics"]
+```python deletable=true editable=true jupyter={"source_hidden": true} slideshow={"slide_type": ""} tags=["figure-ohtm-file-words-*", "hermeneutics"]
 from IPython.display import Image, display
 metadata = {
     "jdh": {
@@ -471,7 +471,7 @@ display(Image("./media/ohtm_file_words.png", width=300), metadata=metadata)
 The topic distribution of the individual chunks is saved under “weight”. The structure of this entry follows the structure of “corpus”, so that the keys set for the archives and interviews are identical. In this way, the appropriate entries in “weight” can be clearly assigned to the individual interviews in “corpus”.
 <!-- #endregion -->
 
-```python deletable=true editable=true slideshow={"slide_type": ""} tags=["figure-ohtm-file-weights-*", "hermeneutics"]
+```python deletable=true editable=true jupyter={"source_hidden": true} slideshow={"slide_type": ""} tags=["figure-ohtm-file-weights-*", "hermeneutics"]
 from IPython.display import Image, display
 metadata = {
     "jdh": {
@@ -495,7 +495,7 @@ display(Image("./media/ohtm_file_weights.png", width=600), metadata=metadata)
 To maintain a record of which stopwords have been removed in which model, it is necessary to save the list of all stopwords under the `stopwords` entry. The stopwords are contained within a customizable TXT file, the content of which is transferred to this entry during the removal process. Consequently, the removed stopwords can be traced. In the case where the stopwords are not removed via a predetermined list but through the implementation of a threshold – that is to say, the frequency of how often a word appears in the given corpus – the words can be looked up in this particular entry. Nevertheless, the function for the elimination of stopwords by a threshold has not yet been published.
 <!-- #endregion -->
 
-```python deletable=true editable=true slideshow={"slide_type": ""}
+```python deletable=true editable=true jupyter={"source_hidden": true} slideshow={"slide_type": ""}
 from ohtm_pipeline.ohtm_pipeline.basic_functions.save_load import load_json_function
 output_folder: str = (r"./media")
 load_file_name = "jdh_ohtm_pipeline_final_version"
@@ -515,7 +515,7 @@ print(ohtm_file["stopwords"][:50])
 During preprocessing and modeling, many different settings are selected that describe the model in its entirety. These settings must be recorded and visible for transparency so that different models can be distinguished and analyzed. This also ensures that when enriching further interviews with this model, the identical preprocessing steps can be carried out, as the settings can be read directly from the OHTM file. These settings are saved in “settings”.
 <!-- #endregion -->
 
-```python deletable=true editable=true slideshow={"slide_type": ""} tags=["hermeneutics", "figure-chunk-100-*", "figure-ohtm-file-settings-*"]
+```python deletable=true editable=true jupyter={"source_hidden": true} slideshow={"slide_type": ""} tags=["hermeneutics", "figure-chunk-100-*", "figure-ohtm-file-settings-*"]
 from IPython.display import Image, display
 metadata = {
     "jdh": {
@@ -568,7 +568,7 @@ However, publication of the entire OHTM file for the present corpus is not possi
 This is an example of an Interview transcript from Archive Zwangsarbeit (<cite id="qrlyg"><a href="#zotero%7C20217732%2FW3YEPUTB">(B. 2005)</a></cite>). When I started my research, some interviews were only available in PDF format.
 <!-- #endregion -->
 
-```python deletable=true editable=true slideshow={"slide_type": ""} tags=["hermeneutics", "figure-za253-transcript-*"]
+```python deletable=true editable=true jupyter={"source_hidden": true} slideshow={"slide_type": ""} tags=["hermeneutics", "figure-za253-transcript-*"]
 from IPython.display import Image, display
 metadata = {
     "jdh": {
@@ -586,7 +586,7 @@ display(Image("./media/transcripts/za253_transcript_ger.png", width=600), metada
 After converting the file from PDF to TXT, some information, such as the headers and footers, timecodes, and headings and subheadings, had to be removed. The timecodes were not consistent and therefore could not be used for this study. To present the different steps clearly, two different pages of the transcript, p. 3 and p. 61, have been merged for the demonstration (<cite id="pg0cn"><a href="#zotero%7C20217732%2FW3YEPUTB">(B. 2005)</a></cite>, p. 3, 61).
 <!-- #endregion -->
 
-```python deletable=true editable=true slideshow={"slide_type": ""} tags=["hermeneutics"]
+```python deletable=true editable=true jupyter={"source_hidden": true} slideshow={"slide_type": ""} tags=["hermeneutics"]
 text = open("./media/transcripts/za253_transcript_ger_S3_S61.txt", 'r', encoding="utf-8").read()
 print(text)
 ```
@@ -595,7 +595,7 @@ print(text)
 All this information must be removed for further processing. Since most of this information is on a separate line, the structure of the TXT file can be used to delete these lines with regular expressions. This was done in the text editor Notepad++, using the search-and-replace function for all open documents at the same time. After the text had been cleaned of unwanted content, it was restructured so that all sentences up to the next speaker change are on one line, with the speaker abbreviation at the start. The abbreviations were enclosed between two asterisks (*) so that the pipeline can identify and extract them.
 <!-- #endregion -->
 
-```python deletable=true editable=true slideshow={"slide_type": ""} tags=["hermeneutics"]
+```python deletable=true editable=true jupyter={"source_hidden": true} slideshow={"slide_type": ""} tags=["hermeneutics"]
 import re
 text_1 = re.sub(r"^Band .*$", '',text, flags=re.MULTILINE)
 text_2 = re.sub(r"\d{2}:\d{2}:\d{2} ", '',text_1, flags=re.MULTILINE)
@@ -642,7 +642,7 @@ This restructuring is very time-consuming, especially with different archives or
 During the file import, the interviews are imported into the pipeline and, depending on their file format, processed. A distinction is made here between TXT and CSV/ODT.
 <!-- #endregion -->
 
-```python deletable=true editable=true slideshow={"slide_type": ""}
+```python deletable=true editable=true jupyter={"source_hidden": true} slideshow={"slide_type": ""}
 # This code has no function and is for illustration purposes only
 def ohtm_file_creation_function(source: list = "", source_path: str = "",
                                 speaker_txt: bool = True, folder_as_archive: bool = False):
@@ -689,7 +689,7 @@ def ohtm_file_creation_function(source: list = "", source_path: str = "",
 The interview IDs are formed from the file name in this step. In the data used here, the archive abbreviation forms the first three characters of the file name, following the naming convention of OHD. For example, the file “ADG0001.csv” became the Interview “ADG0001” inside the archive “ADG”. Generally, in the algorithm, the information about the archive can be obtained from the folder name. A different sub-function is selected depending on the file extension. The TXT files are first pre-structured during import by replacing all punctuation marks with a “.”, which can later be used to separate the individual sentences. The content of the TXT file is then separated at the line breaks to obtain the individual lines, which consist of a speaker abbreviation and the subsequently spoken sentences. The speaker abbreviation is masked at the “*”, set as a variable, and deleted from the sentence. The subsequent sentences are separated at the “.” and created as a consecutive number under “sent” and saved in the “raw” entry. This includes abbreviations. The set speaker variable is then stored in “speaker”. This is only possible by previous restructuring using regex. The masking of the speaker’s abbreviations is set by default but can also be set to “False” if the text does not contain any speakers. This means that sources other than interviews can also be used with this pipeline. If this is set to “False”, the respective line is not scanned, and the variable is created as an empty entry for each sentence. During the import, the total number of interviews and the interviews per archive are saved under "settings".
 <!-- #endregion -->
 
-```python editable=true slideshow={"slide_type": ""}
+```python editable=true jupyter={"source_hidden": true} slideshow={"slide_type": ""}
 # This code has no function and is for illustration purposes only
 file = "test.test"  
 if file.split(".")[1] == "txt":
@@ -759,7 +759,7 @@ if file.split(".")[1] == "txt":
 Importing CSV files does not differ significantly from TXT files. Each line can be processed directly without prior separation and created as a consecutive number under “sent” and saved under “raw”. The speaker’s abbreviations do not have to be masked from the strings but can be set directly from the corresponding column of the file as a variable for the following sentence. The big advantage is that we get another variable via the CSV files, namely the timecodes, which come from the time-aligned transcripts. These are saved under “time”. The difference between the CSV files and TXT files is the definition of one sentence. In the TXT files, a sentence follows the structure of all words between two punctuation marks. In the CSV file, a sentence contains all words and punctuations between two timecodes. This is advantageous, because the timecode defines the start of a sentence and allows us to trace it directly back to the original interview recordings.
 <!-- #endregion -->
 
-```python deletable=true editable=true slideshow={"slide_type": ""}
+```python deletable=true editable=true jupyter={"source_hidden": true} slideshow={"slide_type": ""}
 # This code has no function and is for illustration purposes only
 file = "test.test"  
 if file.split(".")[1] == "csv":
@@ -811,7 +811,7 @@ if file.split(".")[1] == "csv":
 The variable source can be used to choose between 3 different example transcripts to see how the import splits the OHTM file text. A distinction can be made here between TXT and CSV files.
 <!-- #endregion -->
 
-```python deletable=true editable=true slideshow={"slide_type": ""}
+```python deletable=true editable=true jupyter={"source_hidden": true} slideshow={"slide_type": ""}
 from ohtm_pipeline.ohtm_pipeline.basic_functions.ohtm_file_creation import ohtm_file_creation_function
 source_path = "./media/transcripts/interviews"
 source = ["zwa"] # "adg", "wde"
@@ -835,7 +835,7 @@ Before the actual topic modeling process starts, it has proven useful to preproc
 Within the pipeline, the individual archives and interviews are iterated in the preprocessing function and the records in “raw” are cleaned with the respective selected preprocessing steps and the result is saved in “cleaned”.
 <!-- #endregion -->
 
-```python editable=true slideshow={"slide_type": ""} tags=["hermeneutics"]
+```python editable=true jupyter={"source_hidden": true} slideshow={"slide_type": ""} tags=["hermeneutics"]
 # This code has no function and is for illustration purposes only
 def preprocessing(ohtm_file, stoplist_name: str = "",
                   allowed_postags_settings=None,
@@ -947,7 +947,7 @@ First, all punctuation marks and unnecessary characters that are neither letters
 
 <!-- #endregion -->
 
-```python deletable=true editable=true slideshow={"slide_type": ""} tags=["hermeneutics"]
+```python deletable=true editable=true jupyter={"source_hidden": true} slideshow={"slide_type": ""} tags=["hermeneutics"]
 # This code has no function and is for illustration purposes only
 def preprocess_outstr(text):
     text = text.lower()  # lowercasing
@@ -996,7 +996,7 @@ The stopword list used in this study was created by adapting two existing lists:
 In German, the form of address for a woman, "Frau" (Mrs./Ms.), is the same word as "Frau" (woman, wife), so that removing the form of address as a stopword also removed the word for woman. The corresponding form of address for men, "Herr" (Mr./Sir), was not removed in the final model, which results in an asymmetry: male forms of address remain in the topics, while female ones do not, possibly leading to an overrepresentation of "Herr" within the topics. This problem highlights a weakness of the method. It is not possible to simply add a word to the stopword list and obtain the same model without this word. As already mentioned, the individual parameters have a considerable influence on the results. In one test, "Herr" and its plural "Herren" were added to the stopword list and a model was calculated with otherwise unchanged settings (see [Reproducibility and Stability](#anchor-chap-stability-*)). While most topics remained largely constant in content, their numbering changed, which makes a direct comparison more difficult (<cite id="ar40f"><a href="#zotero%7C20217732%2FIF7BCK5V">(Althage 2022)</a></cite>, p. 265). In addition, a new "mix" of different topics also results in different distributions. This also affected topics 44 and 85, which are central to this study.
 <!-- #endregion -->
 
-```python deletable=true editable=true slideshow={"slide_type": ""}
+```python deletable=true editable=true jupyter={"source_hidden": true} slideshow={"slide_type": ""}
 # This code has no function and is for illustration purposes only
 # preprocessing
 # Select just ONE of those two:
@@ -1026,7 +1026,7 @@ As the algorithm only compares the words with each other using the character str
 Within the OHTM pipeline, lemmatization, as well as part-of-speech (POS) tagging and filtering, is facilitated by the SpaCy library. The aforementioned filtering process can lead to complications, particularly in the context of dialectical words, which are frequently not recognized by the pipeline, erroneously assigned, and consequently eliminated. The resolution to this issue can be achieved through the establishment of a list of words that should be excluded from the filtering process. The function of an "exception list" is to be implemented in the future.
 <!-- #endregion -->
 
-```python deletable=true editable=true slideshow={"slide_type": ""}
+```python deletable=true editable=true jupyter={"source_hidden": true} slideshow={"slide_type": ""}
 # This code has no function and is for illustration purposes only
 def lemmatization(sentence, nlp_model, goldlist, pos_filter: bool = True,
                   allowed_postags=['NOUN', 'PROPN', 'VERB', 'ADJ', 'ADV', 'PRON','ADP', 'DET', 'AUX', 'NUM', 'SCONJ', 'CCONJ', 'X']):
@@ -1064,7 +1064,7 @@ Chunking is a common practice in other academic disciplines, for example in lite
 The type of chunking and the point at which the texts are chunked have a significant influence on the final chunk length. To better understand this influence, it is necessary to examine the actual length of the sentences stored as individual `raw` entries in the OHTM file. The lengths vary considerably. The sentence boundaries in the OHTM file are not inherent to spoken language but result from the transcription: they were set either by the transcribers, following the conventions of the respective collection, or by the automatic time alignment. Differences in sentence length therefore also reflect different transcription practices across collections. In this graph, all sentences with more than 100 words have been removed.
 <!-- #endregion -->
 
-```python deletable=true editable=true slideshow={"slide_type": ""} tags=["hermeneutics", "figure-raw-sentence-*"]
+```python deletable=true editable=true jupyter={"source_hidden": true} slideshow={"slide_type": ""} tags=["hermeneutics", "figure-raw-sentence-*"]
 cut = True
 BREITE = 600   # Bildbreite in Pixeln, hier für beide Varianten anpassen
 
@@ -1103,7 +1103,7 @@ else:
 A similar variance can be seen in the individual sentences after preprocessing, which are stored in `cleaned`. It should be noted that the sentences contained different numbers of stopwords, which were removed beforehand. In the final model, 0.46 % (8,243 of 1,793,325) of the cleaned sentences contain more than 20 words; these have been removed from the graph.
 <!-- #endregion -->
 
-```python deletable=true editable=true slideshow={"slide_type": ""} tags=["hermeneutics", "figure-cleaned-sentence-*"]
+```python deletable=true editable=true jupyter={"source_hidden": true} slideshow={"slide_type": ""} tags=["hermeneutics", "figure-cleaned-sentence-*"]
 # Change cut = False to see the uncut cleaned sentence length
 cut = True
 BREITE = 600   # Bildbreite in Pixeln
@@ -1143,7 +1143,7 @@ else:
 In previous research, 25 sentences proved to be a suitable number for subdividing interviews (<cite id="7s6pm"><a href="#zotero%7C20217732%2FCQ6D4YB5">(Hodel, Möbus, and Serif 2022)</a></cite>, p. 198). However, this chunking was carried out using the `raw` sentences, i.e., the sentences prior to preprocessing. Forming chunks of 25 sentences each results in chunks that mostly contain between 20 and 300 tokens after preprocessing. For the qualitative examination of the retrieved passages, however, chunks should be of comparable length, so that passages of similar scope are compared and evaluated. Chunking based on sentences means that the chunks consist of different numbers of tokens. This is clearly illustrated in the following graph, in which chunks of 25 sentences each were formed. With the final preprocessing settings, 0.68 % (492 of 72,243) of these chunks consist of more than 300 tokens and were removed from the graph (`cut = True`).
 <!-- #endregion -->
 
-```python deletable=true editable=true slideshow={"slide_type": ""} tags=["figure-chunk-*", "hermeneutics"]
+```python deletable=true editable=true jupyter={"source_hidden": true} slideshow={"slide_type": ""} tags=["figure-chunk-*", "hermeneutics"]
 # Change cut = False to see the uncut chunk length
 cut = True
 BREITE = 600   # Bildbreite in Pixeln
@@ -1183,7 +1183,7 @@ else:
 The preceding considerations and results led to the chunking approach used in this pipeline. Its objective is to obtain preprocessed chunks of comparable size, so that the topic model is calculated on chunks of comparable length. Chunking is therefore performed only after preprocessing, by combining sentences on the basis of their number of tokens. This approach ensures a comparable distribution of tokens across the chunks. During chunking, complete sentences are always used, and chunks are formed only within an interview, not across multiple interviews. In addition to the fixed chunk size, a threshold of the chunk size plus one fifth is set. This allows fluctuations in the length of successive sentences to be balanced out. A sentence is still added to a chunk if the resulting chunk exceeds the specified number of tokens by no more than one fifth; otherwise, it starts the next chunk. With a chunk size of 100, for example, a chunk of 90 tokens followed by a sentence of 25 tokens becomes a chunk of 115 tokens, whereas a following sentence of 35 tokens starts a new chunk, and the current chunk is closed at 90 tokens. Most chunks therefore contain between 100 and 120 tokens. It is important to note that the chunks themselves are not saved in the OHTM file; instead, each sentence is assigned the number of the chunk to which it belongs after compilation. This is a distinctive feature of the pipeline, as the chunk size can be changed without re-importing or re-preprocessing the data. As chunks are formed from complete sentences and only the chunk number is stored, the speaker and timecode of each sentence are preserved when a chunk is traced back to the transcript (see [OHTM file structure](#anchor-sec-ohtm-file-structure-*)). Chunks deliberately extend across speaker turns, as questions and answers form a unit in the interview and an answer is often only comprehensible in light of the preceding question. In the qualitative analysis, the speaker labels nevertheless show who said what.
 <!-- #endregion -->
 
-```python deletable=true editable=true slideshow={"slide_type": ""} tags=["hermeneutics"]
+```python deletable=true editable=true jupyter={"source_hidden": true} slideshow={"slide_type": ""} tags=["hermeneutics"]
 # This function has no output in this fiedl and 
 def chunking(ohtm_file, chunk_setting: int = 0):
     ohtm_file = convert_ohtm_file(ohtm_file)
@@ -1224,7 +1224,7 @@ def chunking(ohtm_file, chunk_setting: int = 0):
 Of the 47,276 chunks formed, only 0.22 % (104) contain more than 120 tokens; each of them consists of a single sentence that is longer than the threshold and cannot be divided by the function. These chunks have been removed from the graph (`cut = True`). 4.18 % (1,978) of the chunks contain fewer tokens than specified, either because they are the final chunk of a transcript (978) or because the following sentence would have exceeded the threshold (1,000). All other chunks (95.60 %) are of comparable size, so that the topic model is calculated on documents of comparable length. Of these 47,276 chunks, 47,255 entered the model. The 21 chunks that did not enter the model are final chunks of interviews: if the last sentence of an interview alone started a new chunk, this chunk was not passed to the model when the chunks were assembled for training. Since they have no topic weights, they could not be retrieved via the topic search; the assignment of the weights to all other chunks is not affected. In addition, seven chunks in five interviews remained empty, since an empty chunk was created at the beginning of an interview whenever its first sentence alone already exceeded the threshold. These empty chunks entered the model as documents without tokens and do not affect the topic-word distributions.
 <!-- #endregion -->
 
-```python deletable=true editable=true slideshow={"slide_type": ""} tags=["hermeneutics", "figure-chunk-100-*"]
+```python deletable=true editable=true jupyter={"source_hidden": true} slideshow={"slide_type": ""} tags=["hermeneutics", "figure-chunk-100-*"]
 # Set cut = False to see all chunk lengths
 cut = True
 BREITE = 600   # Bildbreite in Pixeln
@@ -1340,7 +1340,7 @@ In addition to the number of topics, alpha, the optimization interval, and the n
 Since the settings can be chosen freely, they can only be determined on the basis of the quality of the results. To determine the number of topics, common coherence metrics were first tested in previous work (<cite id="nbz9m"><a href="#zotero%7C20217732%2F5KWU92SD">(Möbus et al. 2026)</a></cite>, para. 86–113): `C_NPMI` (<cite id="t2r1f"><a href="#zotero%7C20217732%2FGNGLTXTV">(Bouma 2009)</a></cite>), `C_UMass` (<cite id="c3m2b"><a href="#zotero%7C20217732%2F699XM8FV">(Mimno et al. 2011)</a></cite>, `C_UCI` <cite id="gcx6q"><a href="#zotero%7C20217732%2FZIGUYY9P">(Newman et al. 2010)</a></cite>), and `C_V` (<cite id="4n4hx"><a href="#zotero%7C20217732%2FR2K98APE">(Röder, Both, and Hinneburg 2015)</a></cite>). A coherence measure calculates how often the words of a topic list co-occur in the corpus; a high value indicates a semantic relationship and is intended to reflect the quality of a model (<cite id="grmd9"><a href="#zotero%7C20217732%2FF8E46RVN">(Du 2024)</a></cite>, p. 48f.). Perplexity, another common metric, has already proven unsuitable in practice for identifying better results (<cite id="pcb4p"><a href="#zotero%7C20217732%2FQR5LS2Y7">(Chang et al. 2009)</a></cite>). Since all four coherence measures are implemented in Gensim, they could be applied directly to the LDA models. In three experimental setups on three corpora of historical sources (LUSIR, ZRRP, and SMCH), which differ from the research corpus used here, the coherence measures were calculated for different numbers of topics at different intervals: from 50 to 1,000 topics in steps of 50, from 20 to 500 topics in steps of 20, and from 5 to 300 topics in steps of 5. 
 <!-- #endregion -->
 
-```python deletable=true editable=true slideshow={"slide_type": ""} tags=["hermeneutics", "figure-coherence-*"]
+```python deletable=true editable=true jupyter={"source_hidden": true} slideshow={"slide_type": ""} tags=["hermeneutics", "figure-coherence-*"]
 from IPython.display import Image, display
 metadata = {
     "jdh": {
@@ -1403,7 +1403,7 @@ A further control model, in which only "Herr" was added to the stopword list ([s
 The function first reads the individual chunks from the OHTM file by iterating the individual records and forming the chunks based on the records and the matching chunk number. To guarantee the capacity to retrieve the results at a later stage, each segment is assigned an identifier comprising the interview name and the chunk number and is furthermore appended to a list as a tuple. In the context of topic modeling, the transfer of data occurs exclusively for the list of tokens, with the ID excluded. It is evident that the order in which the results and the topic document distribution are output corresponds with the order of the transferred list. Consequently, the results can then be reassembled according to their order. All results, such as topic words, topic document distribution, and the parameters, are then saved in the OHTM-file.
 <!-- #endregion -->
 
-```python deletable=true editable=true slideshow={"slide_type": ""} tags=["hermeneutics"]
+```python deletable=true editable=true jupyter={"source_hidden": true} slideshow={"slide_type": ""} tags=["hermeneutics"]
 """
 This function calculates the topic model. The mallet_wrapper is based on the gensim wrapper.
 The function was deleted in the Version 10. But the developers allowed to copy the wrapper.
@@ -1575,7 +1575,7 @@ Until now, it was not possible to integrate the model itself into the OHTM file,
 
 <!-- #endregion -->
 
-```python deletable=true editable=true slideshow={"slide_type": ""} tags=["hermeneutics"]
+```python deletable=true editable=true jupyter={"source_hidden": true} slideshow={"slide_type": ""} tags=["hermeneutics"]
 from ohtm_pipeline.ohtm_pipeline.mallet_wrapper.ldamallet import LdaMallet
 from ohtm_pipeline.ohtm_pipeline.basic_functions.convert_ohtm_file import convert_ohtm_file
 import json
@@ -1704,7 +1704,7 @@ A detailed analysis and evaluation of the inference would go beyond the scope of
 
 <!-- #endregion -->
 
-```python deletable=true editable=true slideshow={"slide_type": ""} tags=["hermeneutics", "figure-inferring-*"]
+```python deletable=true editable=true jupyter={"source_hidden": true} slideshow={"slide_type": ""} tags=["hermeneutics", "figure-inferring-*"]
 from IPython.display import Image, display
 metadata = {
     "jdh": {
@@ -1732,7 +1732,7 @@ Since the evaluation of the models already involved reading the corresponding te
 The save_topic_words function is designed to read the topic words saved in "words" inside the OHTM file and output them as a TXT file. As the words were saved as tuples with an assigned weight, they can be separated to enhance readability.
 <!-- #endregion -->
 
-```python editable=true slideshow={"slide_type": ""} tags=["hermeneutics"]
+```python editable=true jupyter={"source_hidden": true} slideshow={"slide_type": ""} tags=["hermeneutics"]
 def save_topic_words(ohtm_file, working_folder: str = "", save_name: str = "", number_of_words: int = 50):
     ohtm_file = convert_ohtm_file(ohtm_file)
     if ohtm_file["settings"]["topic_modeling"]["trained"] == "True":
@@ -1761,7 +1761,7 @@ The variable “topic” can be used to select different topics from 0 to 99, wh
 Since these are German terms, an English version of the topic word lists was created using DeepL and added to the OHTM file. The research data contains the first 50 words for each topic, which are always displayed together with the English translation. 
 <!-- #endregion -->
 
-```python deletable=true editable=true slideshow={"slide_type": ""} tags=["hermeneutics"]
+```python deletable=true editable=true jupyter={"source_hidden": true} slideshow={"slide_type": ""} tags=["hermeneutics"]
 # Select the topic and the number of words you want to print:
 topic = 5
 word_number = 20
@@ -1871,7 +1871,7 @@ This topic mainly represents a collection of the Werkstatt der Erinnerung on "It
 The following table provides an overview of the three selected topics and the distribution of their chunks at or above the threshold across the corpus.
 <!-- #endregion -->
 
-<!-- #region citation-manager={"citations": {"uz9l6": [{"id": "20217732/NTTCKAGE", "source": "zotero"}]}} deletable=true editable=true slideshow={"slide_type": ""} tags=["hermeneutics", "table-chunk-distribution-*"] -->
+<!-- #region deletable=true editable=true slideshow={"slide_type": ""} tags=["hermeneutics", "table-chunk-distribution-*"] -->
 **Table 8: Distribution of the chunks at or above the threshold across collections for topics 44, 4, and 85**
 
 | Topic | Threshold | Chunks | Interviews | Collections | Largest collection<br>(share of chunks) | Share of this collection<br>in corpus (interviews) |
@@ -1880,7 +1880,7 @@ The following table provides an overview of the three selected topics and the di
 | 4 | 0.1 | 443 | 84 | 16 | WdE (79 %) | 3.8 % |
 | 85 | 0.2 | 317 | 167 | 22 | DVE (22 %) | 6.3 % |
 
-<small>*Note:* As in the OHTM file, the 25 ADG collections are counted individually here, while the other archives are counted as a whole (31 units in total). DVE is the ADG collection of the project "Die volkseigene Erfahrung" on life in the industrial provinces of the GDR (<cite id="uz9l6"><a href="#zotero%7C20217732%2FNTTCKAGE">(Niethammer [1985] 2012)</a></cite>).</small>
+*Note:* As in the OHTM file, the 25 ADG collections are counted individually here, while the other archives are counted as a whole (31 units in total). DVE is the ADG collection of the project "Die volkseigene Erfahrung" on life in the industrial provinces of the GDR ([[Niethammer et al. 1991]]).
 <!-- #endregion -->
 
 <!-- #region deletable=true editable=true slideshow={"slide_type": ""} tags=["hermeneutics"] -->
@@ -1918,7 +1918,7 @@ Having identified the topics relevant to the research question, the next step is
 The bar chart provides a comprehensive overview of the topic distribution across the entire corpus, as well as an analysis of the distribution within the individual archives. The legend can be used to select or deselect individual archives and thus display the topic distribution in individual archives. A more detailed examination of the distribution of the individual archives reveals that Topic 4 is the most prominent within the Werkstatt der Erinnerung archive. The preceding assumption appears to be valid: Topic 4 pertains to the subjects of the interviews in the "Italiener in Hamburg" collection of the Werkstatt der Erinnerung. However, there are also hits in the ADG archive. Topic 85 is strongest within the ADG archive but can also be found in the ZWA archive. The subject of Topic 44 is distributed across the MFL, ADG and ZWA archives, and, to a lesser extent, in WdE. In accordance with the assumption previously outlined, it is evident that this subject is by far the most dominant topic in the MFL archive. However, the overall distribution indicates that the topic is also present in other archives.
 <!-- #endregion -->
 
-```python deletable=true editable=true slideshow={"slide_type": ""} tags=["figure-bargraph-*"]
+```python deletable=true editable=true jupyter={"source_hidden": true} slideshow={"slide_type": ""} tags=["figure-bargraph-*"]
 output_folder: str = (r"./media")
 load_file_name = "jdh_ohtm_pipeline_final_version"
 ohtm_file = load_json_function(load_file_name, output_folder)
@@ -1931,7 +1931,7 @@ The bar chart is calculated on the basis of the topic-document distribution of t
 
 <!-- #endregion -->
 
-```python deletable=true editable=true slideshow={"slide_type": ""}
+```python deletable=true editable=true jupyter={"source_hidden": true} slideshow={"slide_type": ""}
 import pandas as pd
 import plotly_express as px
 from ohtm_pipeline.ohtm_pipeline.basic_functions.convert_ohtm_file import convert_ohtm_file
@@ -1999,7 +1999,7 @@ The corpus heatmap provides an overview of the distribution of the individual to
 Users can select individual areas or enlarge them using the mouse. The interviews have been numbered consecutively and are arranged in this order along the y-axis.
 <!-- #endregion -->
 
-```python deletable=true editable=true slideshow={"slide_type": ""} tags=["figure-heatmap-corpus-ohtm-*"]
+```python deletable=true editable=true jupyter={"source_hidden": true} slideshow={"slide_type": ""} tags=["figure-heatmap-corpus-ohtm-*"]
 archive = "all" #you can filter the heatmap to show single archives just replace "all" with the archive abbreviation "zwa", "adg" etc. 
 z_score = True
 
@@ -2034,7 +2034,7 @@ The topic-document distribution is used to trace topic 44 back to the individual
 To do this, the option `search_for_topics_in_chunks` must be set to `True` in `main.py`, and the variable `topic_search` must be set to the number of the topic being searched for, in this case 44. The variable `chunk_weight` specifies the threshold at or above which the topic weight of a chunk must lie in order for it to be displayed.
 <!-- #endregion -->
 
-```python deletable=true editable=true slideshow={"slide_type": ""}
+```python deletable=true editable=true jupyter={"source_hidden": true} slideshow={"slide_type": ""}
 output_folder: str = (r"./media")
 load_file_name = "jdh_ohtm_pipeline_final_version"
 ohtm_file = load_json_function(load_file_name, output_folder)
@@ -2049,7 +2049,7 @@ print_chunk_with_weight_search(ohtm_file=ohtm_file, topic_search = topic, chunk_
 The first five results refer to four different interviews from three different archives: MFL20006, MFL10150, ADG0620, MFL20006, and WdE0460. The following explanations focus on the first, third, and fifth results in order to cover three different interviews from three different archives. For better readability, the German chunk texts are quoted in English translation.
 <!-- #endregion -->
 
-```python deletable=true editable=true slideshow={"slide_type": ""}
+```python deletable=true editable=true jupyter={"source_hidden": true} slideshow={"slide_type": ""}
 # Function to print the chunk 23 of the interview mfl20006
 output_folder: str = (r"./media")
 load_file_name = "jdh_ohtm_pipeline_final_version"
@@ -2067,7 +2067,7 @@ With a topic weight of 0.599, chunk 23 of the interview MFL20006 (<cite id="1nxt
 A closer analysis shows that "dahoam" was included in the calculation, but because it occurs rarely in the corpus, it does not appear among the topic words of topic 44. The high topic weight therefore results mainly from the other words of the passage, such as "deutsch" (German), "russisch" (Russian), "lernen" (to learn), "land" (country), "ausländer" (foreigner), or "wohnen" (to live). As shown in the section on [preprocessing](#anchor-chap-preprocessing-*) and in the example of [topic 57](#anchor-sec-topic57-*), dialect forms are not normalized but treated as separate words. The extent to which narratives that do not contain the term *Heimat* were found via the topic weights is discussed in more detail in the [excursus](#anchor-chap-excursus-*).
 <!-- #endregion -->
 
-```python deletable=true editable=true slideshow={"slide_type": ""}
+```python deletable=true editable=true jupyter={"source_hidden": true} slideshow={"slide_type": ""}
 # Function to print the chunk 3 of the interview adg0620
 output_folder: str = (r"./media")
 load_file_name = "jdh_ohtm_pipeline_final_version"
@@ -2082,7 +2082,7 @@ Chunk 3 of the interview ADG0620 (<cite id="nkzgx"><a href="#zotero%7C20217732%2
 In terms of Mitzscherlich's dimensions, the passage points to a lacking "sense of community" in Germany, while in Turkey, shared religion seems to have provided a "sense of coherence" (<cite id="c763s"><a href="#zotero%7C20217732%2F6KAVA5YG">(Mitzscherlich 2019)</a></cite>, p. 187–189).
 <!-- #endregion -->
 
-```python deletable=true editable=true slideshow={"slide_type": ""}
+```python deletable=true editable=true jupyter={"source_hidden": true} slideshow={"slide_type": ""}
 # Function to print the chunk 33 of the interview wde0460
 output_folder: str = (r"./media")
 load_file_name = "jdh_ohtm_pipeline_final_version"
@@ -2116,7 +2116,7 @@ In addition to topic 44, through which this chunk was found, topic 50 describes 
 The advantage of the OHTM file structure is that identical interview keys can be used to call up related results at several levels. To find the chunks whose topic weight lies at or above the desired threshold, the levels archive, interview, and chunk in `weight` are iterated. If the value lies at or above the threshold, the keys can be used directly to call up the entries in `corpus`. There, the individual sentences of the interview are iterated, and the `raw` entries of the sentences whose chunk number matches are combined in chronological order. At the same time, the speaker abbreviation is added once and only changed for sentences with a different speaker. The combined text is then output in the console. The time codes of the first and the last sentence of the chunk are stored in a further variable in order to specify the exact time of the chunk.
 <!-- #endregion -->
 
-```python deletable=true editable=true slideshow={"slide_type": ""} tags=["hermeneutics"]
+```python deletable=true editable=true jupyter={"source_hidden": true} slideshow={"slide_type": ""} tags=["hermeneutics"]
 def print_chunk_with_weight_search(ohtm_file, topic_search: int = 0, chunk_weight: float = 0.3, show_links: bool = False):
     ohtm_file = convert_ohtm_file(ohtm_file)
     anonymized_status = False
@@ -2246,7 +2246,7 @@ The interview chronology heatmap (<cite id="klbsc"><a href="#zotero%7C20217732%2
 In addition to the functions used and presented here, the pipeline offers further options for analyzing the results. If the variable `search_for_topics_in_interview` is set to `True`, the chunk search does not take place within the entire corpus but only within a single interview, which is specified via `interview_id`. The `print_interview_chunk` function can be used to access and output specific chunks from interviews. In addition to the other search options for the chunks, the interview chronology heatmap provides a visual representation of the distribution of topics within an individual interview. Developed by Dennis Möbus (<cite id="4wnus"><a href="#zotero%7C20217732%2FKD9I7NCG">(Möbus 2025)</a></cite>), it transfers the corpus heatmap to the level of the individual interview, but with one significant change. Swapping the x- and y-axes allows the chronological sequence of the interview to be shown in the graph. The x-axis shows the individual chunks in chronological order, while the y-axis shows the topics. This places the topics and their weights in the temporal sequence of the interview. This makes it possible to relate the individual chunks to each other in sequence. For example, are there longer passages (i.e., several consecutive chunks) with the same topic distribution, indicating a longer coherent passage in terms of content? Or are there interesting changes in topic that become visible through the sequence of two chunks and their corresponding topic weights? The interview chronology heatmap can be displayed by specifying the desired interview via the `interview_id` variable and setting `show_heatmap_interview` to `True`.
 <!-- #endregion -->
 
-```python deletable=true editable=true slideshow={"slide_type": ""} tags=["figure-interview-heatmap-*"]
+```python deletable=true editable=true jupyter={"source_hidden": true} slideshow={"slide_type": ""} tags=["figure-interview-heatmap-*"]
 output_folder: str = (r"./media")
 load_file_name = "jdh_ohtm_pipeline_final_version"
 ohtm_file = load_json_function(load_file_name, output_folder)
@@ -2262,7 +2262,7 @@ The figure above shows the chronological heatmap of interview MFL20006. At first
 The interview chronology heatmap function creates a nested dictionary from the individual interview chunks, where the chunks act as the keys for a dictionary in which topics and their corresponding values are assigned to entries. This dictionary is then converted into a pandas DataFrame and passed to Plotly Express. Unlike the corpus heatmap, the interview chronology heatmap shows the raw topic weights of the chunks without standardization. Plotly Express allows users to zoom in and select individual areas.
 <!-- #endregion -->
 
-```python deletable=true editable=true slideshow={"slide_type": ""} tags=["hermeneutics"]
+```python deletable=true editable=true jupyter={"source_hidden": true} slideshow={"slide_type": ""} tags=["hermeneutics"]
 from builtins import print
 import pandas as pd
 import plotly_express as px
@@ -2451,7 +2451,7 @@ The comparison with a keyword search shows what the procedure finds in contrast 
 | "Herr" as stopword | 60 / 57 / 33 % | 285 (80.3 %) | 89 | 19 |
 | **Range** | | **59.2–84.8 %** | **77–96** | **18–20** |
 
-<small>*Note:* Word overlap of the best-matching topic based on the 30 highest-weighted words. Chunks retrieved via the corresponding topics, including topics that split into two parts.</small>
+*Note:* Word overlap of the best-matching topic based on the 30 highest-weighted words. Chunks retrieved via the corresponding topics, including topics that split into two parts.
 <!-- #endregion -->
 
 <!-- #region deletable=true editable=true slideshow={"slide_type": ""} -->
