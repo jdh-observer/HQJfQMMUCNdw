@@ -52,7 +52,7 @@ Digital platforms such as Oral-History.Digital have made thousands of life histo
 ©Philipp Bayerschmidt. Published by De Gruyter in cooperation with the University of Luxembourg Centre for Contemporary and Digital History. This is an Open Access article distributed under the terms of the [Creative Commons Attribution License CC-BY](https://creativecommons.org/licenses/by/4.0/)
 <!-- #endregion -->
 
-```python deletable=true editable=true jupyter={"source_hidden": true} slideshow={"slide_type": ""} tags=["cover"]
+```python deletable=true editable=true slideshow={"slide_type": ""} tags=["cover"]
 from IPython.display import Image, display
 
 metadata = {
@@ -284,7 +284,7 @@ The OHTM-Pipeline can be obtained via a GitHub repository (<cite id="0kl8m"><a h
 The pipeline operates via a central Python script, `main.py`, in which all relevant options are set, and the respective functions can be switched on or off using `True` or `False`. The functions of the pipeline can be divided into three sections: preprocessing, which controls the import of files into the pipeline and the preparation of the texts for topic modeling; modeling, which includes all functions and parameters relating to the calculation of topic models; and postprocessing, which enables the results to be displayed and analyzed. As soon as all the desired functions and parameters have been set, `main.py` is executed and the pipeline performs all steps automatically.
 <!-- #endregion -->
 
-```python deletable=true editable=true jupyter={"source_hidden": true} slideshow={"slide_type": ""} tags=["hermeneutics"]
+```python deletable=true editable=true slideshow={"slide_type": ""} tags=["hermeneutics"]
 from ohtm_pipeline.ohtm_pipeline.pipeline_function.pipeline import ohtm_pipeline_function
 import os
 
@@ -353,7 +353,7 @@ The data structure combines interview transcripts, information, and references i
 The data frame is structured as a nested dictionary to create different levels of depth for storing the information. With the dictionary keys, all the necessary information can be retrieved and combined. On the top level, the OHTM file contains six entries. First, `corpus`, which contains all the imported transcripts. Two entries contain the results of topic modeling: the distribution of the topics for every chunk in `weight` and the word lists of the calculated topics in `words`. The entry `stopwords` contains the list of words that were removed during preprocessing, and `settings` stores all metadata, parameters, and variables. Finally, the entry `topic_labels` stores individual labels for the topics as well as the grouping of topics into clusters. 
 <!-- #endregion -->
 
-```python deletable=true editable=true jdh={"module": "object", "object": {"source": ["Schematic structure of the OHTM file's data structure"]}} jupyter={"source_hidden": true} slideshow={"slide_type": ""} tags=["hermeneutics", "figure-ohtm-strcture-*"]
+```python deletable=true editable=true jdh={"module": "object", "object": {"source": ["Schematic structure of the OHTM file's data structure"]}} slideshow={"slide_type": ""} tags=["hermeneutics", "figure-ohtm-strcture-*"]
 from IPython.display import Image, display
 metadata = {"jdh": {"module": "object", "object": {"type": "image",
             "source": ["Data structure of the OHTM file"]}}}
@@ -364,7 +364,7 @@ display(Image("./media/ohtm_file_data_structure_slim.png", width=800), metadata=
 Since the keys in all entries are built from the archive name and the `interview_id`, the entries share the same structure, which makes it possible to relate the results across entries.
 <!-- #endregion -->
 
-```python deletable=true editable=true jupyter={"source_hidden": true} slideshow={"slide_type": ""}
+```python deletable=true editable=true slideshow={"slide_type": ""}
 from ohtm_pipeline.ohtm_pipeline.basic_functions.save_load import load_json_function
 output_folder: str = (r"./media")
 load_file_name = "jdh_ohtm_pipeline_final_version"
@@ -417,7 +417,7 @@ The information stored for each sentence includes its `raw` form, as found in th
 On the level above, each sentence is assigned a numerical identifier that determines its position within the original transcript. On this basis, the original text can be reconstructed in either its raw or its processed form. This level also records whether the interview was included in the training of the topic model or inferred by a pretrained model. If the interview was anonymized for the OHTM file, this information is stored here as well; this level can also hold additional metadata added at a later stage. The archive from which the interview originates forms the level above.
 <!-- #endregion -->
 
-```python deletable=true editable=true jupyter={"source_hidden": true} slideshow={"slide_type": ""} tags=["hermeneutics", "figure-ohtm-file-corpus-*"]
+```python deletable=true editable=true slideshow={"slide_type": ""} tags=["hermeneutics", "figure-ohtm-file-corpus-*"]
 from IPython.display import Image, display
 metadata = {
     "jdh": {
@@ -446,7 +446,7 @@ The topic word distribution of the individual topics is saved under `words`. In 
 For this publication, however, the published file contains only the first 50 words of each topic. The topic words may include rare place or street names which, in combination with the interview IDs, could allow conclusions to be drawn about individual persons. The interviews are pseudonymized: the IDs refer to interviews on Oral-History.Digital, which can only be accessed after registration and approval by the respective archives. To avoid re-identification without an extensive manual review of all 1,000 words per topic, only the first 50 words per topic were published, and these were checked manually for identifying information. In addition, the German topic words were manually linked to their English translations to make them accessible to an international readership, which would not have been feasible for all 1,000 words per topic. This reduction applies only to the published file; the analysis itself was carried out on the complete data.
 <!-- #endregion -->
 
-```python deletable=true editable=true jupyter={"source_hidden": true} slideshow={"slide_type": ""} tags=["figure-ohtm-file-words-*", "hermeneutics"]
+```python deletable=true editable=true slideshow={"slide_type": ""} tags=["figure-ohtm-file-words-*", "hermeneutics"]
 from IPython.display import Image, display
 metadata = {
     "jdh": {
@@ -471,7 +471,7 @@ display(Image("./media/ohtm_file_words.png", width=300), metadata=metadata)
 The topic distribution of the individual chunks is saved under “weight”. The structure of this entry follows the structure of “corpus”, so that the keys set for the archives and interviews are identical. In this way, the appropriate entries in “weight” can be clearly assigned to the individual interviews in “corpus”.
 <!-- #endregion -->
 
-```python deletable=true editable=true jupyter={"source_hidden": true} slideshow={"slide_type": ""} tags=["figure-ohtm-file-weights-*", "hermeneutics"]
+```python deletable=true editable=true slideshow={"slide_type": ""} tags=["figure-ohtm-file-weights-*", "hermeneutics"]
 from IPython.display import Image, display
 metadata = {
     "jdh": {
@@ -495,7 +495,7 @@ display(Image("./media/ohtm_file_weights.png", width=600), metadata=metadata)
 To maintain a record of which stopwords have been removed in which model, it is necessary to save the list of all stopwords under the `stopwords` entry. The stopwords are contained within a customizable TXT file, the content of which is transferred to this entry during the removal process. Consequently, the removed stopwords can be traced. In the case where the stopwords are not removed via a predetermined list but through the implementation of a threshold – that is to say, the frequency of how often a word appears in the given corpus – the words can be looked up in this particular entry. Nevertheless, the function for the elimination of stopwords by a threshold has not yet been published.
 <!-- #endregion -->
 
-```python deletable=true editable=true jupyter={"source_hidden": true} slideshow={"slide_type": ""}
+```python deletable=true editable=true slideshow={"slide_type": ""}
 from ohtm_pipeline.ohtm_pipeline.basic_functions.save_load import load_json_function
 output_folder: str = (r"./media")
 load_file_name = "jdh_ohtm_pipeline_final_version"
@@ -515,7 +515,7 @@ print(ohtm_file["stopwords"][:50])
 During preprocessing and modeling, many different settings are selected that describe the model in its entirety. These settings must be recorded and visible for transparency so that different models can be distinguished and analyzed. This also ensures that when enriching further interviews with this model, the identical preprocessing steps can be carried out, as the settings can be read directly from the OHTM file. These settings are saved in “settings”.
 <!-- #endregion -->
 
-```python deletable=true editable=true jupyter={"source_hidden": true} slideshow={"slide_type": ""} tags=["hermeneutics", "figure-chunk-100-*", "figure-ohtm-file-settings-*"]
+```python deletable=true editable=true slideshow={"slide_type": ""} tags=["hermeneutics", "figure-chunk-100-*", "figure-ohtm-file-settings-*"]
 from IPython.display import Image, display
 metadata = {
     "jdh": {
@@ -568,7 +568,7 @@ However, publication of the entire OHTM file for the present corpus is not possi
 This is an example of an Interview transcript from Archive Zwangsarbeit (<cite id="qrlyg"><a href="#zotero%7C20217732%2FW3YEPUTB">(B. 2005)</a></cite>). When I started my research, some interviews were only available in PDF format.
 <!-- #endregion -->
 
-```python deletable=true editable=true jupyter={"source_hidden": true} slideshow={"slide_type": ""} tags=["hermeneutics", "figure-za253-transcript-*"]
+```python deletable=true editable=true slideshow={"slide_type": ""} tags=["hermeneutics", "figure-za253-transcript-*"]
 from IPython.display import Image, display
 metadata = {
     "jdh": {
@@ -586,7 +586,7 @@ display(Image("./media/transcripts/za253_transcript_ger.png", width=600), metada
 After converting the file from PDF to TXT, some information, such as the headers and footers, timecodes, and headings and subheadings, had to be removed. The timecodes were not consistent and therefore could not be used for this study. To present the different steps clearly, two different pages of the transcript, p. 3 and p. 61, have been merged for the demonstration (<cite id="pg0cn"><a href="#zotero%7C20217732%2FW3YEPUTB">(B. 2005)</a></cite>, p. 3, 61).
 <!-- #endregion -->
 
-```python deletable=true editable=true jupyter={"source_hidden": true} slideshow={"slide_type": ""} tags=["hermeneutics"]
+```python deletable=true editable=true slideshow={"slide_type": ""} tags=["hermeneutics"]
 text = open("./media/transcripts/za253_transcript_ger_S3_S61.txt", 'r', encoding="utf-8").read()
 print(text)
 ```
@@ -595,7 +595,7 @@ print(text)
 All this information must be removed for further processing. Since most of this information is on a separate line, the structure of the TXT file can be used to delete these lines with regular expressions. This was done in the text editor Notepad++, using the search-and-replace function for all open documents at the same time. After the text had been cleaned of unwanted content, it was restructured so that all sentences up to the next speaker change are on one line, with the speaker abbreviation at the start. The abbreviations were enclosed between two asterisks (*) so that the pipeline can identify and extract them.
 <!-- #endregion -->
 
-```python deletable=true editable=true jupyter={"source_hidden": true} slideshow={"slide_type": ""} tags=["hermeneutics"]
+```python deletable=true editable=true slideshow={"slide_type": ""} tags=["hermeneutics"]
 import re
 text_1 = re.sub(r"^Band .*$", '',text, flags=re.MULTILINE)
 text_2 = re.sub(r"\d{2}:\d{2}:\d{2} ", '',text_1, flags=re.MULTILINE)
@@ -1026,7 +1026,7 @@ As the algorithm only compares the words with each other using the character str
 Within the OHTM pipeline, lemmatization, as well as part-of-speech (POS) tagging and filtering, is facilitated by the SpaCy library. The aforementioned filtering process can lead to complications, particularly in the context of dialectical words, which are frequently not recognized by the pipeline, erroneously assigned, and consequently eliminated. The resolution to this issue can be achieved through the establishment of a list of words that should be excluded from the filtering process. The function of an "exception list" is to be implemented in the future.
 <!-- #endregion -->
 
-```python deletable=true editable=true jupyter={"source_hidden": true} slideshow={"slide_type": ""}
+```python deletable=true editable=true slideshow={"slide_type": ""}
 # This code has no function and is for illustration purposes only
 def lemmatization(sentence, nlp_model, goldlist, pos_filter: bool = True,
                   allowed_postags=['NOUN', 'PROPN', 'VERB', 'ADJ', 'ADV', 'PRON','ADP', 'DET', 'AUX', 'NUM', 'SCONJ', 'CCONJ', 'X']):
@@ -1340,7 +1340,7 @@ In addition to the number of topics, alpha, the optimization interval, and the n
 Since the settings can be chosen freely, they can only be determined on the basis of the quality of the results. To determine the number of topics, common coherence metrics were first tested in previous work (<cite id="nbz9m"><a href="#zotero%7C20217732%2F5KWU92SD">(Möbus et al. 2026)</a></cite>, para. 86–113): `C_NPMI` (<cite id="t2r1f"><a href="#zotero%7C20217732%2FGNGLTXTV">(Bouma 2009)</a></cite>), `C_UMass` (<cite id="c3m2b"><a href="#zotero%7C20217732%2F699XM8FV">(Mimno et al. 2011)</a></cite>, `C_UCI` <cite id="gcx6q"><a href="#zotero%7C20217732%2FZIGUYY9P">(Newman et al. 2010)</a></cite>), and `C_V` (<cite id="4n4hx"><a href="#zotero%7C20217732%2FR2K98APE">(Röder, Both, and Hinneburg 2015)</a></cite>). A coherence measure calculates how often the words of a topic list co-occur in the corpus; a high value indicates a semantic relationship and is intended to reflect the quality of a model (<cite id="grmd9"><a href="#zotero%7C20217732%2FF8E46RVN">(Du 2024)</a></cite>, p. 48f.). Perplexity, another common metric, has already proven unsuitable in practice for identifying better results (<cite id="pcb4p"><a href="#zotero%7C20217732%2FQR5LS2Y7">(Chang et al. 2009)</a></cite>). Since all four coherence measures are implemented in Gensim, they could be applied directly to the LDA models. In three experimental setups on three corpora of historical sources (LUSIR, ZRRP, and SMCH), which differ from the research corpus used here, the coherence measures were calculated for different numbers of topics at different intervals: from 50 to 1,000 topics in steps of 50, from 20 to 500 topics in steps of 20, and from 5 to 300 topics in steps of 5. 
 <!-- #endregion -->
 
-```python deletable=true editable=true jupyter={"source_hidden": true} slideshow={"slide_type": ""} tags=["hermeneutics", "figure-coherence-*"]
+```python deletable=true editable=true slideshow={"slide_type": ""} tags=["hermeneutics", "figure-coherence-*"]
 from IPython.display import Image, display
 metadata = {
     "jdh": {
@@ -1403,7 +1403,7 @@ A further control model, in which only "Herr" was added to the stopword list ([s
 The function first reads the individual chunks from the OHTM file by iterating the individual records and forming the chunks based on the records and the matching chunk number. To guarantee the capacity to retrieve the results at a later stage, each segment is assigned an identifier comprising the interview name and the chunk number and is furthermore appended to a list as a tuple. In the context of topic modeling, the transfer of data occurs exclusively for the list of tokens, with the ID excluded. It is evident that the order in which the results and the topic document distribution are output corresponds with the order of the transferred list. Consequently, the results can then be reassembled according to their order. All results, such as topic words, topic document distribution, and the parameters, are then saved in the OHTM-file.
 <!-- #endregion -->
 
-```python deletable=true editable=true jupyter={"source_hidden": true} slideshow={"slide_type": ""} tags=["hermeneutics"]
+```python deletable=true editable=true slideshow={"slide_type": ""} tags=["hermeneutics"]
 """
 This function calculates the topic model. The mallet_wrapper is based on the gensim wrapper.
 The function was deleted in the Version 10. But the developers allowed to copy the wrapper.
@@ -1704,7 +1704,7 @@ A detailed analysis and evaluation of the inference would go beyond the scope of
 
 <!-- #endregion -->
 
-```python deletable=true editable=true jupyter={"source_hidden": true} slideshow={"slide_type": ""} tags=["hermeneutics", "figure-inferring-*"]
+```python deletable=true editable=true slideshow={"slide_type": ""} tags=["hermeneutics", "figure-inferring-*"]
 from IPython.display import Image, display
 metadata = {
     "jdh": {
